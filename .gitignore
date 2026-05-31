@@ -1,0 +1,14 @@
+# Node
+node_modules/
+frontend/dist/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Uploads temporales
+backend/uploads/
+/tmp/contract-uploads/
+# OS / editor
+.DS_Store
+.env

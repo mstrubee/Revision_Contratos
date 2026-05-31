@@ -1,0 +1,29 @@
+# Render Blueprint — despliega el backend (Docker) y el frontend (estático).
+# En Render: New → Blueprint → conecta este repo. Luego define ANTHROPIC_API_KEY.
+services:
+  # Backend FastAPI (Docker con LibreOffice + scripts de docx)
+  - type: web
+    name: contract-risk-reviewer-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false   # se define manualmente en el dashboard (secreto)
+
+  # Frontend estático (Vite). Tras crear el backend, copia su URL pública
+  # en VITE_API_URL (abajo) o en el dashboard del static site.
+  - type: web
+    name: contract-risk-reviewer-web
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false   # = URL del backend, p.ej. https://contract-risk-reviewer-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,10 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+python-multipart==0.0.9
+anthropic==0.34.2
+# Extracción de texto portable (reemplaza el comando 'extract-text')
+python-docx==1.1.2
+pypdf==5.1.0
+# Requeridos por los scripts de docx (office/pack.py, validators)
+defusedxml==0.7.1
+lxml==5.3.0
